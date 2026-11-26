@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ДомСвязь — обращения</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/requests}"><span class="logo">Д</span><span>ДомСвязь <small>/ УК</small></span></a>
+    <span class="role">Кабинет жителя</span>
+</header>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="side-brand"><span class="logo">Д</span><b>ДомСвязь</b></div>
+        <nav>
+            <a class="nav active" th:href="@{/requests}">⌂ <span>Мои обращения</span></a>
+            <a class="nav" th:href="@{/requests/new}">＋ <span>Создать обращение</span></a>
+        </nav>
+        <div class="side-note">Лабораторная работа № 6<br>Регистрация обращений</div>
+    </aside>
+    <main class="content">
+        <div class="page-head">
+            <div><h1>Мои обращения</h1><p>Просмотр зарегистрированных обращений</p></div>
+            <a class="button" th:href="@{/requests/new}">＋ Создать обращение</a>
+        </div>
+        <div class="stats">
+            <div class="stat"><span>Всего обращений</span><strong th:text="${#lists.size(requests)}">0</strong></div>
+            <div class="stat"><span>Новые</span><strong class="orange" th:text="${#lists.size(requests.?[status.name() == 'NEW'])}">0</strong></div>
+        </div>
+        <section class="panel">
+            <div class="panel-head"><h2>История обращений</h2></div>
+            <div th:if="${#lists.isEmpty(requests)}" class="empty">
+                <div class="empty-icon">▤</div><h3>Пока нет обращений</h3>
+                <p>Создайте первое обращение, чтобы оно появилось здесь.</p>
+                <a class="button" th:href="@{/requests/new}">Создать обращение</a>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(requests)}">
+                <table><thead><tr><th>Номер</th><th>Категория</th><th>Адрес</th><th>Дата</th><th>Статус</th></tr></thead>
+                    <tbody><tr th:each="r : ${requests}">
+                        <td class="request-number" th:text="${r.requestNumber}">DS-000001</td>
+                        <td th:text="${r.category}">Сантехника</td>
+                        <td th:text="${r.address}">Адрес</td>
+                        <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026</td>
+                        <td><span class="status new" th:text="${r.status.title}">Новая</span></td>
+                    </tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

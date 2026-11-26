@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Обращение зарегистрировано — ДомСвязь</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/requests}"><span class="logo">Д</span><span>ДомСвязь <small>/ УК</small></span></a>
+    <span class="role">Кабинет жителя</span>
+</header>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="side-brand"><span class="logo">Д</span><b>ДомСвязь</b></div>
+        <nav>
+            <a class="nav active" th:href="@{/requests}">⌂ <span>Мои обращения</span></a>
+            <a class="nav" th:href="@{/requests/new}">＋ <span>Создать обращение</span></a>
+        </nav>
+    </aside>
+    <main class="content narrow">
+        <section class="panel success-panel">
+            <div class="success-icon">✓</div>
+            <h1>Обращение зарегистрировано</h1>
+            <p>Ваше обращение успешно сохранено в системе.</p>
+            <div class="ticket">
+                <span>Номер обращения</span><strong th:text="${request.requestNumber}">DS-000001</strong>
+                <span>Статус</span><strong><span class="status new" th:text="${request.status.title}">Новая</span></strong>
+                <span>Категория</span><strong th:text="${request.category}">Сантехника</strong>
+                <span>Адрес</span><strong th:text="${request.address}">Адрес</strong>
+            </div>
+            <div class="form-actions center">
+                <a class="button secondary" th:href="@{/requests}">К моим обращениям</a>
+                <a class="button" th:href="@{/requests/new}">Создать ещё</a>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

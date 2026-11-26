@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Создать обращение — ДомСвязь</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/requests}"><span class="logo">Д</span><span>ДомСвязь <small>/ УК</small></span></a>
+    <span class="role">Кабинет жителя</span>
+</header>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="side-brand"><span class="logo">Д</span><b>ДомСвязь</b></div>
+        <nav>
+            <a class="nav" th:href="@{/requests}">⌂ <span>Мои обращения</span></a>
+            <a class="nav active" th:href="@{/requests/new}">＋ <span>Создать обращение</span></a>
+        </nav>
+        <div class="side-note">Лабораторная работа № 6<br>Регистрация обращений</div>
+    </aside>
+    <main class="content narrow">
+        <div class="page-head"><div><h1>Новое обращение</h1><p>Опишите проблему, требующую решения управляющей компании</p></div></div>
+        <section class="panel form-panel">
+            <form th:action="@{/requests}" th:object="${requestForm}" method="post">
+                <div class="form-grid">
+                    <label>Ваше имя
+                        <input type="text" th:field="*{residentName}" placeholder="Например, Иван Петров">
+                        <span class="error" th:errors="*{residentName}"></span>
+                    </label>
+                    <label>Адрес
+                        <input type="text" th:field="*{address}" placeholder="Улица, дом, квартира">
+                        <span class="error" th:errors="*{address}"></span>
+                    </label>
+                    <label class="full">Категория проблемы
+                        <select th:field="*{category}">
+                            <option value="">Выберите категорию</option>
+                            <option th:each="category : ${categories}" th:value="${category}" th:text="${category}"></option>
+                        </select>
+                        <span class="error" th:errors="*{category}"></span>
+                    </label>
+                    <label class="full">Описание проблемы
+                        <textarea th:field="*{description}" rows="6" placeholder="Подробно опишите, что произошло..."></textarea>
+                        <span class="hint">От 10 до 1500 символов</span>
+                        <span class="error" th:errors="*{description}"></span>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <a class="button secondary" th:href="@{/requests}">Отмена</a>
+                    <button class="button" type="submit">Отправить обращение</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>
